@@ -1,0 +1,257 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Base Design Tokens ===== */
+:root {
+  --surface: #111111;
+  --gradient-start: #888888;
+  --gradient-end: #111111;
+  --cursor-color: #333333;
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 0 0% 14.9%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+  --nav-text-light: #1a1a1a;
+  --nav-text-dark: #ffffff;
+}
+
+.dark {
+  --gradient-start: #eeeeee;
+  --gradient-end: #aaaaaa;
+  --cursor-color: #ffffff;
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 210 40% 98%;
+  --primary-foreground: 222.2 47.4% 11.2%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 212.7 26.8% 83.9%;
+}
+
+/* ===== HTML and BODY ===== */
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+body {
+  min-height: 100%;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Layering ===== */
+#root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 0;
+  isolation: isolate;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  #root {
+    padding: 2rem;
+  }
+}
+
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  section {
+    padding: 0 2rem;
+  }
+}
+
+.work-section {
+  z-index: 2;
+  background: transparent;
+}
+
+/* ===== Container Styling ===== */
+.main-container {
+  width: 100%;
+  padding-bottom: 0.5rem;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto; 
+}
+
+/* ===== Cursor Styles (Desktop only) ===== */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  html, body {
+    cursor: none !important;
+  }
+
+  a, button, [role="button"], [type="button"], [type="submit"] {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    pointer-events: none;
+    position: fixed;
+    z-index: 99999 !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 767px) {
+  html, body,
+  a, button, [role="button"], [type="button"], [type="submit"] {
+    cursor: auto !important;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ===== Utility Effects ===== */
+.bg-custom-gradient {
+  background: linear-gradient(to right, var(--gradient-start), var(--gradient-end) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 1;
+  mix-blend-mode: normal !important;
+}
+
+.dark .bg-custom-gradient {
+  opacity: 0.8;
+}
+
+:root:not(.dark) {
+  --gradient-start: #1a1a1a;
+  --gradient-end: #4a4a4a;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+/* ===== Mobile Optimizations ===== */
+@media (max-width: 767px) {
+  .content-layer section {
+    padding: 0 0.5rem;
+  }
+  
+  /* Full width buttons on mobile */
+  .mobile-full-width {
+    width: 100%;
+  }
+  
+  /* Larger tap targets */
+  button, a[role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Better text sizing */
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+  
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}
+
+/* ===== Z-Index Shortcuts ===== */
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+/* ===== Theme Transition ===== */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
